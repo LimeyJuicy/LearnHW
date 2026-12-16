@@ -82,6 +82,8 @@
       { "source": "/index.html", "destination": "/", "type": 301 }
     ],
     "rewrites": [
+      { "source": "/physics", "destination": "/index.html" },
+      { "source": "/physics/**", "destination": "/index.html" },
       {
         "source": "/history",
         "destination": "/index.html"

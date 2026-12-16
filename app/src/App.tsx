@@ -46,6 +46,7 @@ const ObjectsStaticVisualizer = lazy(() => import('./pages/ObjectsStaticVisualiz
 const FileSystemTreeExplorer = lazy(() => import('./widgets/code/file-system-tree/index.tsx'))
 const BinarySearchTreeExplorer = lazy(() => import('./widgets/code/binary-search-tree/index.tsx'))
 const Cryptography = lazy(() => import('./pages/overviews/Cryptography.tsx'))
+const ProjectileMotion = lazy(() => import('./widgets/physics/projectile-motion/index.tsx'))
 
 function DeckLoading() {
   return (
@@ -79,6 +80,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/chem': 'Chemistry',
   '/econ': 'Economics',
   '/history': 'History',
+  '/physics': 'Physics',
   '/teaching-resources': 'Teaching Resources',
   '/teaching-resources/lessons': 'Lessons',
   '/teaching-resources/lessons/computer-science': 'Computer Science Lessons',
@@ -101,7 +103,7 @@ function TopNav() {
   const parentLabel = parentPath ? (PAGE_NAMES[parentPath] ?? 'Back') : null
 
   return (
-    <header className="hw-topnav">
+    <header className={`hw-topnav${pathname === '/physics' || pathname.startsWith('/physics/') ? ' hw-topnav--physics' : ''}`}>
       <div className="container container--wide hw-topnav__inner" style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <NavLink to="/" end className={({ isActive }) => `hw-nav__link${isActive ? ' active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -135,6 +137,8 @@ export default function App() {
       {!hideChrome ? <TopNav /> : null}
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="physics" element={<main className="page"><div className="container widgets-page"><h1 className="h1">Physics</h1><h2 className="h5 eyebrow">Interactive Tools</h2><div className="widgets-grid"><Link className="widget-card" to="/physics/projectile-motion"><div className="title-row"><h3>Projectile Motion</h3></div><p>Explore two-dimensional kinematics, solve inverse problems, and connect ramp motion to flight.</p><span className="button">Open</span></Link></div></div></main>} />
+        <Route path="physics/projectile-motion" element={lazyRoute(<ProjectileMotion />)} />
         <Route path="math" element={<Math />} />
         <Route path="math/overview" element={<Navigate to="/#subject-math" replace />} />
         <Route path="math/quadratic-explorer" element={lazyRoute(<QuadraticExplorer />)} />

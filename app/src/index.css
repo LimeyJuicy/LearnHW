@@ -1042,4 +1042,20 @@ h1, h2, h3, h4, h5, h6 { color: var(--hw-black); }
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
+/* Keep Physics navigation inside narrow viewports without changing other pages. */
+@media (max-width: 768px) {
+  .hw-topnav--physics .hw-topnav__inner {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+  }
+  .hw-topnav--physics .hw-brand { margin-left: auto; }
+  .hw-topnav--physics .hw-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    margin-left: 0;
+  }
+}
+
 
